@@ -1,0 +1,21 @@
+name: Send Work to Leons Company
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deliver-to-boss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push to Company Server
+        env:
+          GITEA_TOKEN: ${{ secrets.COMPANY_GITEA_TOKEN }}
+        run: |
+          COMPANY_URL="overstimulative-macey-abysmally.ngrok-free.dev/nareshlipl/leons.git"
+          git remote add company https://nareshlipl:$GITEA_TOKEN@$COMPANY_URL
+          git push company HEAD:employee-1-final-code --force
