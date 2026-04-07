@@ -3,7 +3,7 @@ name: Send Work to Leons Company
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   deliver-to-boss:
